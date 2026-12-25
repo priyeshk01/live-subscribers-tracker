@@ -1,0 +1,20 @@
+{
+  "description": "A live subscriber counter widget for Priyesh's YouTube channels: Priyesh Gamer, Priyesh Marvel Verse, Dark Stickman and Rahasya Duniya.",
+  "entry": "client/dist/index.html",
+  "name": "All Channels Live Subs",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "all-channels-live-subs",
+  "targets": [
+    "mobile",
+    "desktop",
+    "widget"
+  ],
+  "widgets": [
+    {
+      "id": "default",
+      "name": "Live Subs",
+      "refreshMinutes": 15
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-sans: "Barlow", system-ui, -apple-system, sans-serif;
+  --font-condensed: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f4f6, #0c0c10);
+  --surface: light-dark(#ffffff, #17171e);
+  --surface-2: light-dark(#ececf0, #1f1f28);
+  --text: light-dark(#141419, #f5f5f7);
+  --dim: light-dark(#5f5f6b, #9b9ba6);
+  --border: light-dark(#e0e0e6, #26262f);
+  --accent: #ff2e3e;
+  --on-accent: #ffffff;
+  --green: light-dark(#0a8a4d, #34d399);
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+.num {
+  font-family: var(--font-condensed);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+
+.live-dot {
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes spin-once {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spinning {
+  animation: spin-once 0.9s linear infinite;
+}
+
+/* Widget: one layout scaled by the real box via container-query units. */
+.subs-widget {
+  container-type: size;
+  height: 100%;
+}
+@container (max-height: 215px) {
+  .subs-bar { display: none; }
+}
+.subs-total {
+  font-size: clamp(24px, 11cqh, 46px);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.subs-total-label {
+  font-size: clamp(11px, 4cqh, 15px);
+  font-weight: 600;
+  color: var(--dim);
+}
+.subs-avatar {
+  width: clamp(22px, 9.5cqh, 40px);
+  height: clamp(22px, 9.5cqh, 40px);
+  font-size: clamp(12px, 5cqh, 19px);
+}
+.subs-name {
+  font-size: clamp(13px, 4.6cqh, 17px);
+  font-weight: 600;
+}
+.subs-count {
+  font-size: clamp(19px, 8cqh, 32px);
+  font-weight: 700;
+  line-height: 1;
+}
+@container (max-width: 225px) {
+  .name-full { display: none; }
+  .subs-word, .subs-total-label { display: none; }
+  .subs-total { font-size: 23px; }
+  .subs-avatar { width: 19px; height: 19px; font-size: 11px; }
+  .subs-name { font-size: 12.5px; }
+  .subs-count { font-size: 18px; }
+}
+@container (min-width: 226px) {
+  .name-short { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot, .spinning {
+    animation: none;
+  }
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
