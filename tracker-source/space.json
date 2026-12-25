@@ -1,0 +1,13 @@
+{
+  "description": "Priyesh Marvel Verse YouTube channel ke real time subscriber count ka live tracker.",
+  "entry": "client/dist/index.html",
+  "name": "Live Subscriber Tracker",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "live-subscriber-tracker",
+  "targets": [
+    "mobile",
+    "desktop",
+    "widget"
+  ]
+}

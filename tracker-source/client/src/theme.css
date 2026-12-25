@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #eef7f0;
+  --surface: #ffffff;
+  --text: #0a1f12;
+  --dim: #4d6b58;
+  --border: #cfe3d4;
+  --accent: #16a34a;
+  --on-accent: #ffffff;
+  --radius: 16px;
+  --hero: #15803d;
+  --live: #e11d2e;
+  --glow: rgba(22, 163, 74, 0.28);
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #06110b;
+    --surface: #0b1d12;
+    --text: #e8f5ec;
+    --dim: #8fb8a0;
+    --border: #1c3a26;
+    --accent: #4ade80;
+    --on-accent: #04150a;
+    --hero: #4ade80;
+    --live: #ff2b3a;
+    --glow: rgba(74, 222, 128, 0.45);
+  }
+}
+
+.font-display {
+  font-family: "Orbitron", "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Odometer digit roll */
+.digit-window {
+  display: inline-block;
+  overflow: hidden;
+  height: 1em;
+  line-height: 1em;
+  vertical-align: bottom;
+}
+.digit-strip {
+  display: flex;
+  flex-direction: column;
+  /* Bina overshoot ke smooth roll — overshoot par agla digit
+     jhaankta tha aur count glitch jaisa lagta tha. */
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.digit-strip > span {
+  height: 1em;
+  line-height: 1em;
+  display: block;
+  text-align: center;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+.live-dot {
+  animation: live-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes hero-flash {
+  0% { text-shadow: 0 0 0 transparent; transform: scale(1); }
+  25% { text-shadow: 0 0 42px var(--glow), 0 0 90px var(--glow); transform: scale(1.045); }
+  100% { text-shadow: 0 0 18px var(--glow); transform: scale(1); }
+}
+.hero-flash {
+  animation: hero-flash 1.4s ease-out;
+}
+
+@keyframes burst-rise {
+  0% { opacity: 0; transform: translateY(14px) scale(0.8); }
+  18% { opacity: 1; transform: translateY(0) scale(1.12); }
+  35% { transform: translateY(-6px) scale(1); }
+  100% { opacity: 0; transform: translateY(-52px) scale(1); }
+}
+.burst {
+  animation: burst-rise 2.4s ease-out forwards;
+}
+
+@keyframes spark-fly {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+}
+.spark {
+  animation: spark-fly 1.15s ease-out forwards;
+}
+
+/* Total Views badhne par chhota sa green flash */
+@keyframes views-flash {
+  0% { color: var(--accent); text-shadow: 0 0 14px var(--glow); }
+  100% { color: inherit; text-shadow: none; }
+}
+.views-flash {
+  animation: views-flash 1.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digit-strip { transition: none; }
+  .live-dot, .hero-flash, .burst, .spark, .views-flash { animation: none; }
+  .burst { opacity: 1; }
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
