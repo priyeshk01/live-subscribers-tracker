@@ -65,6 +65,7 @@ button{display:block;margin:14px auto 30px;background:transparent;color:#fff;bor
   <div class="card"><p>Videos</p><b id="videos">—</b></div>
 </div>
 
+<div class="card"><h2>Growth</h2><div class="grid" style="margin-top:16px"><div><p style="color:#c9e7d3">Today</p><b id="today" style="font-size:30px">—</b></div><div><p style="color:#c9e7d3">This Week</p><b id="week" style="font-size:30px">—</b></div><div><p style="color:#c9e7d3">This Month</p><b id="month" style="font-size:30px">—</b></div><div><p style="color:#c9e7d3">Last Updated</p><b id="updated" style="font-size:20px">—</b></div></div></div>
 <div class="links">
   <a href="https://www.youtube.com/watch?v=gS3865HXP7A" target="_blank" rel="noopener">▶ Long Live</a>
   <a href="https://www.youtube.com/watch?v=nl8RacdE3X8" target="_blank" rel="noopener">▶ Shorts Live</a>
@@ -88,6 +89,8 @@ function render(data) {
   document.getElementById("bar").style.width = Math.min(100, subs / goal * 100) + "%";
 }
 render(last);
+function growth(){const h=JSON.parse(localStorage.getItem("pmv-history")||"[]");if(!h.length||!last)return;const now=Date.now();const at=t=>{let v=h[0].subs;for(const x of h)if(x.t<=t)v=x.subs;return v};const day=new Date();day.setHours(0,0,0,0);const f=v=>(v>=0?"+":"")+fmt(v);document.getElementById("today").textContent=f(last.subscribers-at(day.getTime()));document.getElementById("week").textContent=f(last.subscribers-at(now-7*864e5));document.getElementById("month").textContent=f(last.subscribers-at(now-30*864e5));document.getElementById("updated").textContent=new Date().toLocaleTimeString("en-IN")}
+growth();
 
 async function loadStats() {
   try {
@@ -97,9 +100,14 @@ async function loadStats() {
     if (c.subscriberCount != null) {
       last = {subscribers: c.subscriberCount, views: c.viewCount, videos: c.videoCount};
       localStorage.setItem("pmv-stats", JSON.stringify(last));
+      const h=JSON.parse(localStorage.getItem("pmv-history")||"[]");h.push({t:Date.now(),subs:last.subscribers});localStorage.setItem("pmv-history",JSON.stringify(h.filter(x=>Date.now()-x.t<31*864e5)));growth();
       render(last);
+function growth(){const h=JSON.parse(localStorage.getItem("pmv-history")||"[]");if(!h.length||!last)return;const now=Date.now();const at=t=>{let v=h[0].subs;for(const x of h)if(x.t<=t)v=x.subs;return v};const day=new Date();day.setHours(0,0,0,0);const f=v=>(v>=0?"+":"")+fmt(v);document.getElementById("today").textContent=f(last.subscribers-at(day.getTime()));document.getElementById("week").textContent=f(last.subscribers-at(now-7*864e5));document.getElementById("month").textContent=f(last.subscribers-at(now-30*864e5));document.getElementById("updated").textContent=new Date().toLocaleTimeString("en-IN")}
+growth();
     }
-  } catch (e) { render(last); }
+  } catch (e) { render(last);
+function growth(){const h=JSON.parse(localStorage.getItem("pmv-history")||"[]");if(!h.length||!last)return;const now=Date.now();const at=t=>{let v=h[0].subs;for(const x of h)if(x.t<=t)v=x.subs;return v};const day=new Date();day.setHours(0,0,0,0);const f=v=>(v>=0?"+":"")+fmt(v);document.getElementById("today").textContent=f(last.subscribers-at(day.getTime()));document.getElementById("week").textContent=f(last.subscribers-at(now-7*864e5));document.getElementById("month").textContent=f(last.subscribers-at(now-30*864e5));document.getElementById("updated").textContent=new Date().toLocaleTimeString("en-IN")}
+growth(); }
 }
 loadStats();
 setInterval(loadStats, 10000);
